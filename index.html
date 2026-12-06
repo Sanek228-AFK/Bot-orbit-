@@ -1,1 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <title>ORBIT HUB</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ORBIT HUB home">
+        <span class="brand-mark">◉</span>
+        <span>ORBIT<span class="muted">/</span>HUB</span>
+      </a>
+      <span class="status"><i></i> SYSTEM ONLINE</span>
+    </header>
 
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">PERSONAL CONTROL CENTER</p>
+        <h1>Твой мир.<br><span>Твои правила.</span></h1>
+        <p class="sub">Всё важное — в одном месте.</p>
+      </div>
+      <div class="orb" aria-hidden="true"><div></div></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>ЗАДАЧИ</span><strong id="statTasks">0</strong><small>всего</small></article>
+      <article class="stat"><span>ВЫПОЛНЕНО</span><strong id="statDone">0</strong><small>задач</small></article>
+      <article class="stat"><span>ЗАМЕТКИ</span><strong id="statNotes">0</strong><small>сохранено</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Разделы">
+      <button class="tab active" data-view="home">Главная</button>
+      <button class="tab" data-view="tasks">Задачи</button>
+      <button class="tab" data-view="notes">Заметки</button>
+      <button class="tab" data-view="more">Ещё</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="section-head">
+          <div><p class="eyebrow">OVERVIEW</p><h2>Панель управления</h2></div>
+          <span class="live-pill">LIVE</span>
+        </div>
+
+        <article class="panel focus-panel">
+          <div>
+            <p class="eyebrow">FOCUS MODE</p>
+            <h3 id="timerDisplay">25:00</h3>
+            <p class="sub">Время сосредоточиться</p>
+          </div>
+          <div class="timer-actions">
+            <button class="primary" id="timerStart">Старт</button>
+            <button class="ghost" id="timerReset">Сброс</button>
+          </div>
+        </article>
+
+        <div class="section-head compact"><h2>Быстро добавить</h2></div>
+        <div class="quick-grid">
+          <button class="quick" data-go="tasks"><b>＋</b><span>Задачу</span></button>
+          <button class="quick" data-go="notes"><b>✎</b><span>Заметку</span></button>
+          <button class="quick" data-go="more"><b>◎</b><span>Цель</span></button>
+        </div>
+
+        <div class="section-head compact">
+          <h2>Ближайшие задачи</h2>
+          <button class="text-btn" data-go="tasks">Все →</button>
+        </div>
+        <div id="homeTasks" class="stack empty">Пока задач нет. Добавь первую.</div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="section-head">
+          <div><p class="eyebrow">YOUR MISSIONS</p><h2>Задачи</h2></div>
+        </div>
+
+        <form id="taskForm" class="panel form-row">
+          <input id="taskInput" maxlength="120" placeholder="Например: закончить проект…" required>
+          <button class="primary" type="submit">Добавить</button>
+        </form>
+
+        <div class="filter-row">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="active">Активные</button>
+          <button class="filter" data-filter="done">Готовые</button>
+        </div>
+        <div id="taskList" class="stack empty">Задач пока нет.</div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="section-head">
+          <div><p class="eyebrow">IDEA STORAGE</p><h2>Заметки</h2></div>
+        </div>
+
+        <form id="noteForm" class="panel note-form">
+          <input id="noteTitle" maxlength="70" placeholder="Название заметки" required>
+          <textarea id="noteBody" maxlength="1500" rows="3" placeholder="Запиши мысль, идею или план…"></textarea>
+          <div class="form-footer">
+            <span class="hint">Сохраняется автоматически после добавления</span>
+            <button class="primary" type="submit">Сохранить</button>
+          </div>
+        </form>
+        <div id="noteList" class="note-grid empty">Заметок пока нет.</div>
+      </section>
+
+      <section class="view" id="view-more">
+        <div class="section-head">
+          <div><p class="eyebrow">EXTRA MODULES</p><h2>Дополнительно</h2></div>
+        </div>
+
+        <article class="panel">
+          <p class="eyebrow">GOALS</p>
+          <h3>Мои цели</h3>
+          <form id="goalForm" class="form-row">
+            <input id="goalInput" maxlength="100" placeholder="Новая цель…" required>
+            <button class="primary">＋</button>
+          </form>
+          <div id="goalList" class="stack empty">Добавь цель и отмечай прогресс.</div>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">HABITS</p>
+          <h3>Привычки</h3>
+          <form id="habitForm" class="form-row">
+            <input id="habitInput" maxlength="80" placeholder="Например: читать 15 минут" required>
+            <button class="primary">＋</button>
+          </form>
+          <div id="habitList" class="stack empty">Создай привычку для ежедневных отметок.</div>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">BOOKMARKS</p>
+          <h3>Избранное</h3>
+          <form id="linkForm" class="form-row">
+            <input id="linkTitle" maxlength="60" placeholder="Название" required>
+            <input id="linkUrl" type="url" placeholder="https://…" required>
+            <button class="primary">＋</button>
+          </form>
+          <div id="linkList" class="stack empty">Сохраняй полезные ссылки.</div>
+        </article>
+
+        <article class="panel about">
+          <p class="eyebrow">LOCAL STORAGE</p>
+          <p>Данные сохраняются в браузере на этом устройстве. Пока нет облачной синхронизации между устройствами.</p>
+          <button class="danger-outline" id="clearData">Удалить все данные</button>
+        </article>
+      </section>
+    </main>
+
+    <footer>ORBIT HUB <span>·</span> BUILT FOR YOUR FLOW</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
